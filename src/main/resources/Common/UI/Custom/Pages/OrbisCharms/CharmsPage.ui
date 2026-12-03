@@ -1,0 +1,558 @@
+$C = "../../Common.ui";
+
+@SlotSize = 74;
+@SlotSpacing = 2;
+@GridPadding = 2;
+@ColumnWidth = @SlotSize + 4;
+@ColumnHeight = @SlotSize * 4 + @SlotSpacing * 3 + (3 * @GridPadding);
+@RowHeight = @SlotSize + 4;
+@SpecialSlotLeft = 152;
+@SidePanelWidth = 410;
+@CenterPanelWidth = 715;
+@PanelSpacing = 38;
+
+@SlotStyle = (
+  SlotSize: @SlotSize,
+  SlotIconSize: 64,
+  SlotSpacing: @SlotSpacing,
+  SlotBackground: "../../OrbisCharms/Vanilla/Slot.png"
+);
+
+@SpecialSlotStyle = (
+  SlotSize: @SlotSize,
+  SlotIconSize: 64,
+  SlotSpacing: @SlotSpacing,
+  SlotBackground: "../../OrbisCharms/Vanilla/SpecialSlot.png"
+);
+
+@StatIcon = Group {
+  Anchor: (Width: 35, Height: 35);
+  Background: "../../OrbisCharms/Vanilla/CharacterPanelStatIconBackground.png";
+
+  Group {
+    Background: @IconPatch;
+  }
+};
+
+@StatName = Label {
+  Anchor: (Top: 1);
+  Style: (TextColor: #878e9c, FontSize: 11, RenderBold: false);
+};
+
+@StatValue = Label {
+  Anchor: (Top: -1);
+  Style: (TextColor: #b4c8c9, FontSize: 14, RenderBold: true);
+};
+
+@TipWidth = 340;
+@TipText = #bca57a;
+
+@TipSeparator = Group {
+  Anchor: (Top: 0, Height: 1);
+  Background: (Color: #25262c);
+};
+
+@TipLine = Label {
+  Anchor: (Top: 2);
+  Visible: false;
+  Style: (TextColor: @TipText, FontSize: 14);
+};
+
+SceneBlur {}
+
+Group {
+  Background: #000000(0.55);
+}
+
+Group #Root {
+  Anchor: (Width: @SidePanelWidth * 2 + @CenterPanelWidth + @PanelSpacing * 2, Top: 0, Bottom: 20);
+  LayoutMode: Left;
+
+  $C.@DecoratedContainer #CharacterPanel {
+    Anchor: (Width: @SidePanelWidth, Height: 720, Top: 180);
+
+    #Title {
+      $C.@Title #NameLabel {}
+    }
+
+    #Content {
+      Group {
+        Anchor: (Height: 490, Top: -8);
+
+        Group {
+          Anchor: (Width: 420, Height: 396, Bottom: -50);
+          Background: "../../OrbisCharms/Vanilla/CharacterBackground.png";
+        }
+
+        $C.@CheckBoxWithLabel #HideBoxToggle {
+          @Text = %server.orbischarms.ui.hideBox;
+          @Checked = false;
+          Anchor: (Left: 4, Top: 12, Width: 200, Height: 22);
+          Visible: false;
+        }
+
+        CharacterPreviewComponent #Preview {
+          Anchor: (Height: 365, Top: 0, Left: -8, Right: -8);
+          Padding: (Left: @ColumnWidth, Right: @ColumnWidth);
+        }
+
+        ItemGrid #ArmorGrid {
+          Anchor: (Width: @ColumnWidth, Height: @ColumnHeight, Left: 0, Top: 50);
+          SlotsPerRow: 1;
+          InventorySectionId: -3;
+          AreItemsDraggable: true;
+          InfoDisplay: None;
+          Style: @SlotStyle;
+          Background: #202c3b(0);
+          Padding: @GridPadding;
+        }
+
+        ItemGrid #CharmGrid {
+          Anchor: (Width: @ColumnWidth + 26, Height: @ColumnHeight, Right: -18, Top: 50);
+          SlotsPerRow: 1;
+          ShowScrollbar: true;
+          AreItemsDraggable: true;
+          InfoDisplay: None;
+          Style: @SlotStyle;
+          Background: #202c3b(0);
+          Padding: @GridPadding;
+        }
+
+        Group {
+          Anchor: (Width: 79, Height: 136, Bottom: -1, Left: @SpecialSlotLeft - 1);
+          Background: "../../OrbisCharms/Vanilla/SpecialSlotPointer.png";
+        }
+
+        Group {
+          Anchor: (Width: @SlotSize, Height: @SlotSize, Bottom: 2, Left: @SpecialSlotLeft - @SlotSize - 5);
+          Background: "../../OrbisCharms/Vanilla/SpecialSlotTemporary.png";
+        }
+
+        Group {
+          Anchor: (Width: @SlotSize, Height: @SlotSize, Bottom: 2, Left: @SpecialSlotLeft + @SlotSize + 9);
+          Background: "../../OrbisCharms/Vanilla/SpecialSlotTemporary.png";
+        }
+
+        ItemGrid #UtilityGrid {
+          Anchor: (Width: @SlotSize + @GridPadding, Height: @SlotSize + @SlotSpacing + @GridPadding, Left: @SpecialSlotLeft, Bottom: 0);
+          SlotsPerRow: 1;
+          InventorySectionId: -5;
+          AreItemsDraggable: true;
+          InfoDisplay: None;
+          Style: @SpecialSlotStyle;
+          Background: #000000(0);
+          Padding: @GridPadding;
+        }
+      }
+
+      Group #Stats {
+        Background: (TexturePath: "../../Common/ContainerPanelPatch.png", Border: 4);
+        Anchor: (Height: 135, Top: 35);
+        Padding: (Horizontal: 10);
+        LayoutMode: Top;
+
+        Label {
+          Text: %client.inventory.character.stats.stats;
+          Anchor: (Top: 8);
+          Style: (TextColor: #878e9c, FontSize: 14, RenderBold: true, RenderUppercase: true);
+        }
+
+        Group {
+          LayoutMode: Top;
+          FlexWeight: 1;
+          Anchor: (Top: -5);
+
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 50, Top: 5);
+
+            @StatIcon {
+              @IconPatch = "../../OrbisCharms/Vanilla/CharacterPanelStatIconHealth.png";
+            }
+
+            Group {
+              Anchor: (Left: 10);
+              LayoutMode: Middle;
+              FlexWeight: 1;
+
+              @StatName {
+                Text: %client.inventory.character.stats.health;
+              }
+
+              @StatValue #StatsHealth {}
+            }
+
+            @StatIcon {
+              @IconPatch = "../../OrbisCharms/Vanilla/CharacterPanelStatIconStamina.png";
+            }
+
+            Group {
+              Anchor: (Left: 10);
+              LayoutMode: Middle;
+              FlexWeight: 1;
+
+              @StatName {
+                Text: %client.inventory.character.stats.stamina;
+              }
+
+              @StatValue #StatsStamina {}
+            }
+          }
+
+          Group {
+            Anchor: (Height: 2);
+            Background: #c1c9d3(0.07);
+          }
+
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 50);
+
+            @StatIcon {
+              @IconPatch = "../../OrbisCharms/Vanilla/CharacterPanelStatIconMana.png";
+            }
+
+            Group {
+              Anchor: (Left: 10);
+              LayoutMode: Middle;
+              FlexWeight: 1;
+
+              @StatName {
+                Text: %client.inventory.character.stats.mana;
+              }
+
+              @StatValue #StatsMana {}
+            }
+
+            @StatIcon {
+              @IconPatch = "../../OrbisCharms/Vanilla/CharacterPanelStatIconArmor.png";
+            }
+
+            Group {
+              Anchor: (Left: 10);
+              LayoutMode: Middle;
+              FlexWeight: 1;
+
+              @StatName {
+                Text: %client.inventory.character.stats.defense;
+              }
+
+              @StatValue #StatsDefense {}
+            }
+          }
+        }
+      }
+    }
+  }
+
+  Group #CenterPanel {
+    Anchor: (Horizontal: @PanelSpacing, Width: @CenterPanelWidth);
+    LayoutMode: Bottom;
+
+    $C.@DecoratedContainer #BreakdownPanel {
+      Anchor: (Height: 380);
+
+      #Title {
+        $C.@Title {
+          @Alignment = Left;
+          @Text = %server.orbischarms.ui.breakdown;
+        }
+      }
+
+      #Content {
+        Label #BreakdownEmpty {
+          Anchor: (Top: 8);
+          Style: (TextColor: #878e9c, FontSize: 14);
+          Text: %server.orbischarms.ui.breakdownEmpty;
+        }
+
+        Group #BreakdownList {
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          FlexWeight: 1;
+        }
+      }
+    }
+
+    Group {
+      Anchor: (Height: 8);
+    }
+
+    $C.@DecoratedContainer #InventoryPanel {
+      Anchor: (Height: @ColumnHeight + @RowHeight + 120);
+
+      #Title {
+        $C.@Title {
+          @Alignment = Left;
+          @Text = %client.inventory.inventory.title;
+        }
+      }
+
+      #Content {
+        ItemGrid #StorageGrid {
+          Anchor: (Height: @ColumnHeight);
+          SlotsPerRow: 9;
+          InventorySectionId: -2;
+          AreItemsDraggable: true;
+          InfoDisplay: None;
+          Style: @SlotStyle;
+          Background: #202c3b(0);
+          Padding: @GridPadding;
+        }
+
+        Group {
+          Anchor: (Height: 12);
+        }
+
+        ItemGrid #HotbarGrid {
+          Anchor: (Height: @RowHeight);
+          SlotsPerRow: 9;
+          InventorySectionId: -1;
+          AreItemsDraggable: true;
+          InfoDisplay: None;
+          Style: @SlotStyle;
+          Background: #202c3b(0);
+          Padding: @GridPadding;
+        }
+      }
+    }
+  }
+}
+
+Group #TipLayer {
+  Anchor: (Width: @SidePanelWidth * 2 + @CenterPanelWidth + @PanelSpacing * 2, Top: 0, Bottom: 20);
+  HitTestVisible: false;
+
+  Group #TipAnchor {
+    Anchor: (Left: 0, Width: @TipWidth, Top: 0, Height: 100);
+    LayoutMode: Bottom;
+    Visible: false;
+    HitTestVisible: false;
+
+    Group #Tip {
+      HitTestVisible: false;
+
+      Group #TipBgDefault {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipDefault.png", Border: 24);
+      }
+
+      Group #TipArrowDefault {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipDefaultArrow.png";
+      }
+
+      Group #TipBgCommon {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipCommon.png", Border: 24);
+      }
+
+      Group #TipArrowCommon {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipCommonArrow.png";
+      }
+
+      Group #TipBgUncommon {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipUncommon.png", Border: 24);
+      }
+
+      Group #TipArrowUncommon {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipUncommonArrow.png";
+      }
+
+      Group #TipBgRare {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipRare.png", Border: 24);
+      }
+
+      Group #TipArrowRare {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipRareArrow.png";
+      }
+
+      Group #TipBgEpic {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipEpic.png", Border: 24);
+      }
+
+      Group #TipArrowEpic {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipEpicArrow.png";
+      }
+
+      Group #TipBgLegendary {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipLegendary.png", Border: 24);
+      }
+
+      Group #TipArrowLegendary {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipLegendaryArrow.png";
+      }
+
+      Group #TipBgJunk {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipJunk.png", Border: 24);
+      }
+
+      Group #TipArrowJunk {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipJunkArrow.png";
+      }
+
+      Group #TipBgTechnical {
+        Anchor: (Full: 0);
+        Visible: false;
+        Background: (TexturePath: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipTechnical.png", Border: 24);
+      }
+
+      Group #TipArrowTechnical {
+        Anchor: (Left: @TipWidth / 2 - 16, Width: 33, Height: 24, Bottom: -8);
+        Visible: false;
+        Background: "../../OrbisCharms/Vanilla/Tooltips/ItemTooltipTechnicalArrow.png";
+      }
+
+
+      Group {
+        Padding: (Full: 24, Top: 21);
+        LayoutMode: Top;
+
+        Group {
+          LayoutMode: Left;
+
+          Label #TipName {
+            FlexWeight: 2;
+            Style: (RenderBold: true, FontSize: 18, Wrap: true);
+          }
+
+          Label #TipQuality {
+            Padding: (Left: 5, Top: 3);
+            Style: (HorizontalAlignment: End, FontSize: 14);
+          }
+        }
+
+        Label #TipType {
+          Style: (TextColor: #838383, FontSize: 14);
+        }
+
+        Group #TipDescription {
+          Padding: (Top: 5);
+          LayoutMode: Top;
+          Visible: false;
+
+          @TipSeparator {}
+
+          Label #TipDescriptionText {
+            Anchor: (Top: 6);
+            Style: (TextColor: #696969, FontSize: 14, Wrap: true);
+          }
+        }
+
+        Group #TipStats {
+          Padding: (Top: 10);
+          LayoutMode: Top;
+          Visible: false;
+
+          @TipSeparator {}
+
+          Group {
+            Padding: (Top: 10);
+            LayoutMode: Top;
+
+              Group #TipHealth {
+                LayoutMode: Left;
+                Visible: false;
+
+                Group {
+                  Anchor: (Width: 24, Height: 24);
+                  Background: (TexturePath: "../../OrbisCharms/Vanilla/CharacterPanelStatIconHealth.png");
+                }
+
+                Label #TipHealthValue {
+                  Padding: (Left: 4);
+                  Style: (TextColor: @TipText, FontSize: 14);
+                }
+              }
+
+              Group #TipStamina {
+                LayoutMode: Left;
+                Visible: false;
+
+                Group {
+                  Anchor: (Width: 20, Height: 20);
+                  Background: (TexturePath: "../../OrbisCharms/Vanilla/StaminaIcon.png");
+                }
+
+                Label #TipStaminaValue {
+                  Padding: (Left: 4);
+                  Style: (TextColor: @TipText, FontSize: 14);
+                }
+              }
+
+              Group #TipMana {
+                LayoutMode: Left;
+                Visible: false;
+
+                Group {
+                  Anchor: (Width: 24, Height: 24);
+                  Background: (TexturePath: "../../OrbisCharms/Vanilla/CharacterPanelStatIconMana.png");
+                }
+
+                Label #TipManaValue {
+                  Padding: (Left: 4);
+                  Style: (TextColor: @TipText, FontSize: 14);
+                }
+              }
+
+            Group {
+              Anchor: (Top: 6);
+              LayoutMode: Top;
+
+              @TipLine #TipLine0 {}
+              @TipLine #TipLine1 {}
+              @TipLine #TipLine2 {}
+              @TipLine #TipLine3 {}
+              @TipLine #TipLine4 {}
+              @TipLine #TipLine5 {}
+              @TipLine #TipLine6 {}
+              @TipLine #TipLine7 {}
+              @TipLine #TipLine8 {}
+              @TipLine #TipLine9 {}
+            }
+          }
+        }
+
+        Group #TipFooter {
+          Padding: (Top: 5);
+          LayoutMode: Top;
+          Visible: false;
+
+          @TipSeparator {}
+
+          Label #TipDurability {
+            Anchor: (Top: 6);
+            Style: (HorizontalAlignment: End, TextColor: @TipText, FontSize: 14);
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

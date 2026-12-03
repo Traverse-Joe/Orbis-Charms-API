@@ -1,0 +1,7 @@
+{
+  "Name": "server.orbischarms.slot.hands",
+  "Icon": "OrbisCharms/Slots/Hands.png",
+  "Count": 1,
+  "Order": 60,
+  "Enabled": false
+}

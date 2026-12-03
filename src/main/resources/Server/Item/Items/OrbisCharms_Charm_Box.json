@@ -1,0 +1,75 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.OrbisCharms_Charm_Box.name",
+    "Description": "server.items.OrbisCharms_Charm_Box.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Uncommon",
+  "ItemLevel": 10,
+  "Model": "Items/OrbisCharms/Jewelry_Box.blockymodel",
+  "Texture": "Items/OrbisCharms/Jewelry_Box_Texture.png",
+  "Icon": "Icons/ItemsGenerated/OrbisCharms_Charm_Box.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -10
+    ]
+  },
+  "Scale": 0.65,
+  "PlayerAnimationsId": "OrbisCharms_Jewelry_Box",
+  "MaxStack": 1,
+  "Tags": {
+    "Type": [
+      "Utility"
+    ]
+  },
+  "Utility": {
+    "Usable": true,
+    "Compatible": true
+  },
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "OpenCustomUI",
+          "Page": {
+            "Id": "OrbisCharms_Charms"
+          }
+        }
+      ]
+    }
+  },
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Fieldcraft",
+        "Type": "Crafting",
+        "Categories": [
+          "Tools"
+        ]
+      },
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "DropOnDeath": true
+}

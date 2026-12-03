@@ -1,0 +1,7 @@
+{
+  "Name": "server.orbischarms.slot.bracelet",
+  "Icon": "OrbisCharms/Slots/Bracelet.png",
+  "Count": 1,
+  "Order": 50,
+  "Enabled": false
+}

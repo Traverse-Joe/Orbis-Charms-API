@@ -1,0 +1,8 @@
+{
+  "Name": "server.orbischarms.slot.charm",
+  "Icon": "OrbisCharms/Slots/Charm.png",
+  "Count": 1,
+  "Order": 90,
+  "AnyCharm": true,
+  "Enabled": false
+}

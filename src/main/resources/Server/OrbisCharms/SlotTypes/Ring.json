@@ -1,0 +1,7 @@
+{
+  "Name": "server.orbischarms.slot.ring",
+  "Icon": "OrbisCharms/Slots/Ring.png",
+  "Count": 2,
+  "Order": 70,
+  "Enabled": false
+}

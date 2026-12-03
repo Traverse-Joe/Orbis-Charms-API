@@ -1,0 +1,46 @@
+@RowSlotStyle = (
+  SlotSize: 64,
+  SlotIconSize: 56,
+  SlotSpacing: 0,
+  SlotBackground: "../../OrbisCharms/Vanilla/Slot.png"
+);
+
+@RowLine = Label {
+  Visible: false;
+  Style: (TextColor: #bca57a, FontSize: 13);
+};
+
+Group {
+  Anchor: (Height: 108, Bottom: 6);
+  LayoutMode: Left;
+  Background: (TexturePath: "../../Common/ContainerPanelPatch.png", Border: 4);
+  Padding: (Full: 8);
+
+  ItemGrid #RowIcon {
+    Anchor: (Width: 68, Height: 68);
+    SlotsPerRow: 1;
+    InfoDisplay: None;
+    Style: @RowSlotStyle;
+    Background: #202c3b(0);
+    Padding: 2;
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+    Padding: (Left: 12);
+
+    Label #RowName {
+      Style: (RenderBold: true, FontSize: 16);
+    }
+
+    Label #RowSlot {
+      Style: (TextColor: #878e9c, FontSize: 13);
+    }
+
+    @RowLine #RowLine0 {}
+    @RowLine #RowLine1 {}
+    @RowLine #RowLine2 {}
+    @RowLine #RowLine3 {}
+  }
+}

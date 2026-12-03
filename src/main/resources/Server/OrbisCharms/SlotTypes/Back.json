@@ -1,0 +1,7 @@
+{
+  "Name": "server.orbischarms.slot.back",
+  "Icon": "OrbisCharms/Slots/Back.png",
+  "Count": 1,
+  "Order": 30,
+  "Enabled": false
+}

@@ -34,9 +34,6 @@ build/
 ### Misc ###
 /run/
 
-### Local AI notes ###
-CLAUDE.md
-.claude/
 
 ### Backups ###
 *.bak

@@ -16,7 +16,7 @@ Orbis Charms API adds charm slots to Hytale for necklaces, rings, belts and othe
 
 ## Installing
 
-Put `OrbisCharmsAPI-0.1.0.jar` in your world's `mods` folder or your server's mods folder. Install it alongside the mods that add charms; on its own it adds the Charm Box but no charm slots.
+Put `OrbisCharmsAPI-1.0.0.jar` in your world's `mods` folder or your server's mods folder. Install it alongside the mods that add charms; on its own it adds the Charm Box but no charm slots.
 
 Built for Hytale server 0.7.7.
 
